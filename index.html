@@ -1614,132 +1614,64 @@ function renderJobSources() {
    ========================================================= */
 
 const COMPANY_WATCHLIST = [
-   {
-    name: "Elsevier",
-    url: "https://relx.wd3.myworkdayjobs.com/en-US/ElsevierJobs/?Country___Territory=9696868b09c64d52a62ee13b052383cc"
-  },
-  {
-    name: "Wiley",
-    url: "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers"
-  },
-  {
-    name: "Nobian",
-    url: "https://careers.nobian.com/search/?optionsFacetsDD_country=NL"
-  },
-   {
-    name: "Zambon",
-    url: "https://career.zambon.com/search?skillsSearch=false"
-  },  {
-    name: "Nouryon (Specialty Chemicals)",
-    url: "https://www.nouryon.com/careers/vacancies/?q=Amersfoort&CountryName=Netherlands"
-  },  {
-    name: "EuroSupport",
-    url: "https://www.eurosupport.com/careers"
-  },  {
-    name: "HyCC (The Hydrogen Chemistry Company)",
-    url: "https://www.hycc.com/en/about-us/careers"
-  },  {
-    name: "DelAmine",
-    url: "https://delamine.com/contact/"
-  },  {
-    name: "FM Chemistry",
-    url: "https://www.linkedin.com/company/fm-chemistry/jobs/"
-  },  {
-    name: "Aako",
-    url: "https://www.aako.nl/company/news-events-and-jobs/#jobs"
-  },  {
-    name: "Yokogawa",
-    url: "https://wd3.myworkdaysite.com/recruiting/yokogawa/yokogawa-career-site?locationCountry=9696868b09c64d52a62ee13b052383cc"
-  },  {
-    name: "Johnson and Johnson",
-    url: "https://www.careers.jnj.com/en/jobs/?search=&country=Netherlands&origin=global"
-  },
-  {
-    name: "Paebbl",
-    url: "https://careers.paebbl.com/jobs/7895942-forward-deployed-engineer"
-  },
-  {
-    name: "Eurofins",
-    url: "https://careers.eurofins.com/nl/legacyjobs?countryId=nl"
-  },
-  {
-    name: "TIO FARMA",
-    url: "https://www.google.com/search?q=TIO+FARMA+careers+jobs"
-  },
-  {
-    name: "Genmab",
-    url: "https://careers.genmab.com/global/en"
-  },
-  {
-    name: "Novartis",
-    url: "https://www.novartis.com/careers"
-  },
-  {
-    name: "PPG",
-    url: "https://www.ppg.com/en-US/about-ppg/careers-at-ppg"
-  },
-  {
-    name: "Givaudan",
-    url: "https://careers.givaudan.com/global/en/search-results?s=1"
-  },
-  {
-    name: "AstraZeneca",
-    url: "https://careers.astrazeneca.com/search-jobs/Baarn%2C%20Utrecht%2C%20Netherlands/7684/4/2750405-2745909-2759543-2759544/52x21167/5x2875/100/2"
-  },
-  {
-    name: "Thermo Fisher Scientific",
-    url: "https://jobs.thermofisher.com/global/en/search-results?from=60&s=1"
-  },
-  {
-    name: "Siemens Energy",
-    url: "https://jobs.siemens-energy.com/en_US/jobs/Jobs/?29454=964496&29454_format=11381&listFilterMode=1&folderRecordsPerPage=20"
-  },
-  {
-    name: "Glencore",
-    url: "https://www.glencore.com/en/careers/jobs"
-  },
-  {
-    name: "Applied Medical",
-    url: "https://careers.appliedmedical.com/jobs?country=Netherlands&page=1&limit=100"
-  },
-  {
-    name: "NORIT",
-    url: "https://apply.workable.com/norit/#jobs"
-  },
-  {
-    name: "Anton Paar Netherlands",
-    url: "https://www.linkedin.com/company/anton-paar-netherlands/jobs/"
-  },
-  {
-    name: "IFF",
-    url: "https://www.google.com/search?q=IFF+careers+Netherlands"
-  },
-  {
-    name: "AkzoNobel",
-    url: "https://www.google.com/search?q=AkzoNobel+careers+Netherlands"
-  },
-  {
-    name: "Shell",
-    url: "https://www.shell.com/careers.html"
-  },
-  {
-    name: "Merck",
-    url: "https://careers.merckgroup.com/"
-  },
-  {
-    name: "Johnson & Johnson",
-    url: "https://www.careers.jnj.com/"
-  },
-  {
-    name: "GSK",
-    url: "https://www.gsk.com/en-gb/careers/"
-  },
-  {
-    name: "Wageningen University & Research",
-    url: "https://www.wur.nl/en/vacancies.htm"
-  }
-];
+ // Publishing
+  { group: "Publishing", name: "Elsevier", url: "https://relx.wd3.myworkdayjobs.com/en-US/ElsevierJobs/?Country___Territory=9696868b09c64d52a62ee13b052383cc" },
+  { group: "Publishing", name: "Wiley", url: "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers" },
+  { group: "Publishing", name: "Springer Nature", url: "https://www.google.com/search?q=Springer+Nature+careers+Netherlands" },
+  { group: "Publishing", name: "Brill", url: "https://www.google.com/search?q=Brill+publishers+careers+Leiden", every: 14 },
+  { group: "Publishing", name: "IOS Press", url: "https://www.google.com/search?q=IOS+Press+careers+Amsterdam", every: 14 },
 
+  // Instruments and application roles
+  { group: "Instruments", name: "Thermo Fisher Scientific", url: "https://jobs.thermofisher.com/global/en/search-results?from=60&s=1" },
+  { group: "Instruments", name: "Malvern Panalytical", url: "https://www.malvernpanalytical.com/en/about-us/work-with-us" },
+  { group: "Instruments", name: "Mettler Toledo", url: "https://jobs.mt.com/nl" },
+  { group: "Instruments", name: "Anton Paar Netherlands", url: "https://www.linkedin.com/company/anton-paar-netherlands/jobs/" },
+  { group: "Instruments", name: "Benelux Scientific (NETZSCH distributor)", url: "https://www.google.com/search?q=Benelux+Scientific+vacatures", every: 14 },
+  { group: "Instruments", name: "Bruker", url: "https://englishcareers-bruker.icims.com/jobs" },
+  { group: "Instruments", name: "Agilent", url: "https://www.google.com/search?q=Agilent+careers+Netherlands" },
+  { group: "Instruments", name: "Picarro", url: "https://www.google.com/search?q=Picarro+careers+Eindhoven", every: 14 },
+  { group: "Instruments", name: "Nikon Europe", url: "https://europebv.nikon.com", every: 14 },
+  { group: "Instruments", name: "Yokogawa", url: "https://wd3.myworkdaysite.com/recruiting/yokogawa/yokogawa-career-site?locationCountry=9696868b09c64d52a62ee13b052383cc", every: 14 },
+
+  // Materials, tech and research
+  { group: "Materials & tech", name: "VSParticle", url: "https://careers.vsparticle.com" },
+  { group: "Materials & tech", name: "TNO", url: "https://www.tno.nl/en/careers/vacancies/" },
+  { group: "Materials & tech", name: "Paebbl", url: "https://careers.paebbl.com/jobs/7895942-forward-deployed-engineer", every: 14 },
+  { group: "Materials & tech", name: "NORIT", url: "https://apply.workable.com/norit/#jobs", every: 14 },
+  { group: "Materials & tech", name: "Wageningen University & Research", url: "https://www.wur.nl/en/vacancies.htm" },
+
+  // Chemicals and energy
+  { group: "Chemicals & energy", name: "Nobian", url: "https://careers.nobian.com/search/?optionsFacetsDD_country=NL", every: 14 },
+  { group: "Chemicals & energy", name: "Nouryon (Specialty Chemicals)", url: "https://www.nouryon.com/careers/vacancies/?q=Amersfoort&CountryName=Netherlands", every: 14 },
+  { group: "Chemicals & energy", name: "AkzoNobel", url: "https://www.google.com/search?q=AkzoNobel+careers+Netherlands", every: 14 },
+  { group: "Chemicals & energy", name: "PPG", url: "https://www.ppg.com/en-US/about-ppg/careers-at-ppg", every: 14 },
+  { group: "Chemicals & energy", name: "HyCC (The Hydrogen Chemistry Company)", url: "https://www.hycc.com/en/about-us/careers", every: 14 },
+  { group: "Chemicals & energy", name: "DelAmine", url: "https://delamine.com/contact/", every: 30 },
+  { group: "Chemicals & energy", name: "FM Chemistry", url: "https://www.linkedin.com/company/fm-chemistry/jobs/", every: 14 },
+  { group: "Chemicals & energy", name: "Aako", url: "https://www.aako.nl/company/news-events-and-jobs/#jobs", every: 14 },
+  { group: "Chemicals & energy", name: "Shell", url: "https://www.shell.com/careers.html", every: 14 },
+  { group: "Chemicals & energy", name: "Siemens Energy", url: "https://jobs.siemens-energy.com/en_US/jobs/Jobs/?29454=964496&29454_format=11381&listFilterMode=1&folderRecordsPerPage=20", every: 14 },
+  { group: "Chemicals & energy", name: "Glencore", url: "https://www.glencore.com/en/careers/jobs", every: 14 },
+
+  // Pharma, labs, medical
+  { group: "Pharma & labs", name: "Eurofins", url: "https://careers.eurofins.com/nl/legacyjobs?countryId=nl" },
+  { group: "Pharma & labs", name: "Applied Medical", url: "https://careers.appliedmedical.com/jobs?country=Netherlands&page=1&limit=100" },
+  { group: "Pharma & labs", name: "Johnson & Johnson", url: "https://www.careers.jnj.com/en/jobs/?search=&country=Netherlands&origin=global", every: 14 },
+  { group: "Pharma & labs", name: "Merck", url: "https://careers.merckgroup.com/", every: 14 },
+  { group: "Pharma & labs", name: "Zambon", url: "https://career.zambon.com/search?skillsSearch=false", every: 14 },
+  { group: "Pharma & labs", name: "EuroSupport", url: "https://www.eurosupport.com/careers", every: 14 },
+  { group: "Pharma & labs", name: "TIO FARMA", url: "https://www.google.com/search?q=TIO+FARMA+careers+jobs", every: 14 },
+  { group: "Pharma & labs", name: "Genmab", url: "https://careers.genmab.com/global/en", every: 14 },
+  { group: "Pharma & labs", name: "Novartis", url: "https://www.novartis.com/careers", every: 14 },
+  { group: "Pharma & labs", name: "AstraZeneca", url: "https://careers.astrazeneca.com/search-jobs/Baarn%2C%20Utrecht%2C%20Netherlands/7684/4/2750405-2745909-2759543-2759544/52x21167/5x2875/100/2", every: 14 },
+  { group: "Pharma & labs", name: "GSK", url: "https://www.gsk.com/en-gb/careers/", every: 14 },
+  { group: "Pharma & labs", name: "Givaudan", url: "https://careers.givaudan.com/global/en/search-results?s=1", every: 14 },
+  { group: "Pharma & labs", name: "IFF", url: "https://www.google.com/search?q=IFF+careers+Netherlands", every: 14 },
+
+  // Schools
+  { group: "Schools", name: "AT Scholen (International Schools Hilversum & Laren)", url: "https://atscholen.easycruit.com/", every: 14 },
+  { group: "Schools", name: "International School Utrecht", url: "https://www.google.com/search?q=International+School+Utrecht+vacancies", every: 14 }
+];
 
 // Read company check history
 function getCompanyCheckState() {
