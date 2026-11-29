@@ -798,6 +798,15 @@ textarea:focus-visible {
     padding: 14px !important;
   }
 }
+
+.watchlist-group {
+  margin: 18px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--dash-petrol);
+}
 </style>
 
 <div class="dash">
@@ -1769,51 +1778,48 @@ function renderCompaniesDueToday() {
 // Show the complete company watchlist
 function showAllCompanies() {
   const container = document.getElementById("companiesDueToday");
-
   if (!container) return;
 
   const state = getCompanyCheckState();
 
+  // Sort companies into their categories
+  const groups = {};
+  COMPANY_WATCHLIST.forEach(company => {
+    const group = company.group || "Other";
+    if (!groups[group]) groups[group] = [];
+    groups[group].push(company);
+  });
+
   container.innerHTML = `
     <div class="watchlist-heading">
       <strong>Complete company watchlist (${COMPANY_WATCHLIST.length})</strong>
-
-      <button
-        type="button"
-        class="small-button"
-        onclick="renderCompaniesDueToday()"
-      >
+      <button type="button" class="small-button" onclick="renderCompaniesDueToday()">
         Show due today
       </button>
     </div>
 
-    ${COMPANY_WATCHLIST.map(company => {
-      const checkedToday = state[company.name] === getTodayKey();
+    ${Object.keys(groups).map(group => `
+      <h3 class="watchlist-group">${group} (${groups[group].length})</h3>
 
-      return `
-        <div class="company-card">
-          <div class="company-card-info">
-            <strong>${company.name}</strong>
-            <span>${checkedToday ? "Checked today" : "Not checked today"}</span>
+      ${groups[group].map(company => {
+        const checkedToday = state[company.name] === getTodayKey();
+
+        return `
+          <div class="company-card">
+            <div class="company-card-info">
+              <strong>${company.name}</strong>
+              <span>${checkedToday ? "Checked today" : "Not checked today"}</span>
+            </div>
+
+            <div class="company-card-actions">
+              <a href="${company.url}" target="_blank" rel="noopener noreferrer" class="small-button">Open careers</a>
+              <button type="button" class="small-button"
+                onclick='markCompanyChecked(${JSON.stringify(company.name)})'>Mark checked</button>
+            </div>
           </div>
-
-          <div class="company-card-actions">
-            <a
-              href="${company.url}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="small-button"
-            >Open careers</a>
-
-            <button
-              type="button"
-              class="small-button"
-              onclick="markCompanyChecked(${JSON.stringify(company.name)})"
-            >Mark checked</button>
-          </div>
-        </div>
-      `;
-    }).join("")}
+        `;
+      }).join("")}
+    `).join("")}
   `;
 }
 /* EXPAND / COLLAPSE COMPANY WATCHLIST */
